@@ -75,12 +75,12 @@
         <translation>M straight</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="416"/>
+        <location filename="../EditZM_dialog.py" line="415"/>
         <source>Z Linie</source>
         <translation>Z line</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="418"/>
+        <location filename="../EditZM_dialog.py" line="417"/>
         <source>M Linie</source>
         <translation>M line</translation>
     </message>
@@ -91,19 +91,19 @@
     </message>
     <message>
         <location filename="../EditZM_dialog.py" line="398"/>
-        <location filename="../EditZM_dialog.py" line="481"/>
+        <location filename="../EditZM_dialog.py" line="480"/>
         <source>X-Achse</source>
         <translation>X-Axis</translation>
     </message>
     <message>
         <location filename="../EditZM_dialog.py" line="399"/>
-        <location filename="../EditZM_dialog.py" line="482"/>
+        <location filename="../EditZM_dialog.py" line="481"/>
         <source>Y-Achse</source>
         <translation>Y-Axis</translation>
     </message>
     <message>
         <location filename="../EditZM_dialog.py" line="400"/>
-        <location filename="../EditZM_dialog.py" line="483"/>
+        <location filename="../EditZM_dialog.py" line="482"/>
         <source>Z-Achse</source>
         <translation>Z-Axis</translation>
     </message>

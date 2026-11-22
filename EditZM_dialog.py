@@ -402,7 +402,6 @@ class DialogXYZ(QDialog):
 
     def setPlotData(self):
         self.canvas.axes.cla()
-
         for xr in range(len(self.data)):
             if (len(self.data[xr].x) == 1):
                 self.canvas.axes.plot(
@@ -483,6 +482,11 @@ class DialogXYZ(QDialog):
         self.canvas.axes.set_zlabel(self.tr("Z-Achse"))
         self.canvas.axes.legend()
         self.canvas.draw()
+
+        d = self.data[self.spinBoxPart.value()]
+
+        self.spinBoxZvalS.setValue(self.geomMupe.getValZ(d.a, d.b, d.c, self.spinBoxStart.value()))
+        self.spinBoxZvalE.setValue(self.geomMupe.getValZ(d.a, d.b, d.c, self.spinBoxEnd.value()))
 
     def addData(self):
         self.data = self.geomMupe.getQseries()
