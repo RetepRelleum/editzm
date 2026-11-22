@@ -128,7 +128,7 @@
     <message>
         <location filename="../EditZM_dialog.py" line="60"/>
         <source>Dateipfad auswählen oder eingeben...</source>
-        <translation>Select or enter the file path.</translation>
+        <translation>Select or enter the file path...</translation>
     </message>
 </context>
 </TS>
