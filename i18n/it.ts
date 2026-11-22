@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.1" language="it" sourcelanguage="de">
+<TS version="2.1" language="it_IT" sourcelanguage="de_DE">
 <context>
     <name>DialogXYZ</name>
     <message>
@@ -21,6 +21,7 @@
     </message>
     <message>
         <location filename="../EditZM_dialog.py" line="146"/>
+        <location filename="../EditZM_dialog.py" line="433"/>
         <source>Start</source>
         <translation>Inizio</translation>
     </message>
@@ -57,7 +58,7 @@
     <message>
         <location filename="../EditZM_dialog.py" line="219"/>
         <source>Höhe Start</source>
-        <translation>Altitudine di partenza</translation>
+        <translation>Altezza partenza</translation>
     </message>
     <message>
         <location filename="../EditZM_dialog.py" line="221"/>
@@ -80,32 +81,37 @@
         <translation>Seleziona il modello altimetrico</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="398"/>
-        <location filename="../EditZM_dialog.py" line="480"/>
+        <location filename="../EditZM_dialog.py" line="397"/>
+        <location filename="../EditZM_dialog.py" line="473"/>
         <source>X-Achse</source>
-        <translation>X-Achse</translation>
+        <translation>Asse X</translation>
+    </message>
+    <message>
+        <location filename="../EditZM_dialog.py" line="398"/>
+        <location filename="../EditZM_dialog.py" line="474"/>
+        <source>Y-Achse</source>
+        <translation>Asse Y</translation>
     </message>
     <message>
         <location filename="../EditZM_dialog.py" line="399"/>
-        <location filename="../EditZM_dialog.py" line="481"/>
-        <source>Y-Achse</source>
-        <translation>Y-Achse</translation>
-    </message>
-    <message>
-        <location filename="../EditZM_dialog.py" line="400"/>
-        <location filename="../EditZM_dialog.py" line="482"/>
+        <location filename="../EditZM_dialog.py" line="475"/>
         <source>Z-Achse</source>
-        <translation>Z-Achse</translation>
+        <translation>Asse Z</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="415"/>
+        <location filename="../EditZM_dialog.py" line="414"/>
         <source>Z Linie</source>
         <translation>Linea Z</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="417"/>
+        <location filename="../EditZM_dialog.py" line="416"/>
         <source>M Linie</source>
         <translation>Linea M</translation>
+    </message>
+    <message>
+        <location filename="../EditZM_dialog.py" line="448"/>
+        <source>End</source>
+        <translation>Fine</translation>
     </message>
 </context>
 <context>

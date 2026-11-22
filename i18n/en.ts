@@ -21,6 +21,7 @@
     </message>
     <message>
         <location filename="../EditZM_dialog.py" line="146"/>
+        <location filename="../EditZM_dialog.py" line="433"/>
         <source>Start</source>
         <translation>start</translation>
     </message>
@@ -75,14 +76,19 @@
         <translation>M straight</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="415"/>
+        <location filename="../EditZM_dialog.py" line="414"/>
         <source>Z Linie</source>
         <translation>Z line</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="417"/>
+        <location filename="../EditZM_dialog.py" line="416"/>
         <source>M Linie</source>
         <translation>M line</translation>
+    </message>
+    <message>
+        <location filename="../EditZM_dialog.py" line="448"/>
+        <source>End</source>
+        <translation>End</translation>
     </message>
     <message>
         <location filename="../EditZM_dialog.py" line="313"/>
@@ -90,20 +96,20 @@
         <translation>Choose the model of height.</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="398"/>
-        <location filename="../EditZM_dialog.py" line="480"/>
+        <location filename="../EditZM_dialog.py" line="397"/>
+        <location filename="../EditZM_dialog.py" line="473"/>
         <source>X-Achse</source>
         <translation>X-Axis</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="399"/>
-        <location filename="../EditZM_dialog.py" line="481"/>
+        <location filename="../EditZM_dialog.py" line="398"/>
+        <location filename="../EditZM_dialog.py" line="474"/>
         <source>Y-Achse</source>
         <translation>Y-Axis</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="400"/>
-        <location filename="../EditZM_dialog.py" line="482"/>
+        <location filename="../EditZM_dialog.py" line="399"/>
+        <location filename="../EditZM_dialog.py" line="475"/>
         <source>Z-Achse</source>
         <translation>Z-Axis</translation>
     </message>

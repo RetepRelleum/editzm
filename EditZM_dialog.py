@@ -347,7 +347,6 @@ class DialogXYZ(QDialog):
                 dd = self.geomMupe.raster[0].rasterUnitsPerPixelY()
             else:
                 dd = d/200
-
             x = np.arange(xmin, xmin+d, dd)
             y = np.arange(ymin, ymin+d, dd)
             self.X, self.Y = np.meshgrid(x, y)
@@ -418,13 +417,9 @@ class DialogXYZ(QDialog):
 
         self.rbstart.reset(Qgis.GeometryType.Point)
         self.rbend.reset(Qgis.GeometryType.Point)
-        # Aussehen anpassen (Farbe, Größe und Symboltyp)
-
-        # Punkt hinzufügen (in Kartenkoordinaten)
         punkt = QgsPointXY(self.data[self.spinBoxPart.value()].x[self.spinBoxStart.value(
         )], self.data[self.spinBoxPart.value()].y[self.spinBoxStart.value()])
         self.rbstart.addPoint(punkt)
-
         if (len(self.data[xr].x) > 1):
             x = []
             y = []
@@ -435,13 +430,12 @@ class DialogXYZ(QDialog):
                                ].y[self.spinBoxStart.value()])
             z.append(self.data[self.spinBoxPart.value()
                                ].z[self.spinBoxStart.value()])
-            self.canvas.axes.scatter3D(x, y, z, label='Start', color='g')
+            self.canvas.axes.scatter3D(x, y, z, label=self.tr('Start'), color='g')
 
             # Punkt hinzufügen (in Kartenkoordinaten)
             punkt = QgsPointXY(self.data[self.spinBoxPart.value()].x[self.spinBoxEnd.value(
             )], self.data[self.spinBoxPart.value()].y[self.spinBoxEnd.value()])
             self.rbend.addPoint(punkt)
-
             x = []
             y = []
             z = []
@@ -451,7 +445,7 @@ class DialogXYZ(QDialog):
                                ].y[self.spinBoxEnd.value()])
             z.append(self.data[self.spinBoxPart.value()
                                ].z[self.spinBoxEnd.value()])
-            self.canvas.axes.scatter3D(x, y, z, label='End', color='r')
+            self.canvas.axes.scatter3D(x, y, z, label=self.tr('End'), color='r')
             x = []
             y = []
             z = []
@@ -472,7 +466,6 @@ class DialogXYZ(QDialog):
             z.append(self.data[self.spinBoxPart.value()
                                ].m[self.spinBoxEnd.value()])
             self.canvas.axes.scatter3D(x, y, z, color='r')
-
         if self.check_normal.isChecked():
             self.canvas.axes.plot_wireframe(self.X, self.Y, self.Z,  color='grey',
                                             linewidth=0.25, antialiased=False, alpha=0.3)

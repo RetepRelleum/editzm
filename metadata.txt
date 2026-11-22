@@ -34,7 +34,7 @@ tags=pointz,pointzm,multipointz,multipointzm,mulitlinez,multilinezm,linez,linezm
 
 homepage=https://github.com/RetepRelleum/editzm
 category=Vector
-icon=icon.png
+icon=icon.svg
 # experimental flag
 experimental=False
 
