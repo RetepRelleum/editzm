@@ -5,9 +5,11 @@
 
 [general]
 name=EditZM
+name[de]=Edit ZM
 qgisMinimumVersion=4.0
 qgisMaximumVersion=4.99
-description=Edit ZM is an editor that can be used to define the Z and M values of points, lines and polygons. It is possible to set this constant, linear and in accordance with a digital evolutionary model. The software is also compatible with multiple objects.
+description=Edit ZM is an editor that can be used to define the Z and M values of points, lines and polygons. It is possible to set this constant, linear and in accordance with a digital evolutionary model. The plugin is also compatible with multiple objects.
+description[de]=Edit ZM ist ein Editor, mit dem sich Z- und M-Werte für Punkte, Linien und Polygone festlegen lassen. Die Werte können dabei konstant, linear oder basierend auf einem digitalen Geländemodell definiert werden. Das Plugin unterstützt zudem die Bearbeitung von Multiobjekte.
 version=0.221
 author=retep.relleum@bluewin.ch
 email=retep.relleum@bluewin.ch

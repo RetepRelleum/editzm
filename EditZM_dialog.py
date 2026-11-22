@@ -56,8 +56,8 @@ class FilePickerWidget(QWidget):
         super().__init__()
         layout = QHBoxLayout(self)
         self.filename_input = QLineEdit()
-        self.filename_input.setPlaceholderText(
-            "Select or enter a file path...")
+        self.filename_input.setPlaceholderText(self.tr(
+            "Dateipfad auswählen oder eingeben..."))
         self.file_path = QgsSettings().value("EditZM/TiffFile", None)
         self.filename_input.setText(self.file_path)
         self.browse_button = QPushButton(":")
@@ -96,7 +96,7 @@ class DialogXYZ(QDialog):
         self.rbend.setIconSize(12)
 
         self.geomMupe = geomMupe
-        self.setWindowTitle("Edit Z M")
+        self.setWindowTitle(self.tr("Edit Z M"))
         self.data = self.geomMupe.getQseries()
         self.vb = QVBoxLayout()
         self.vb.addWidget(self.part())
@@ -123,19 +123,19 @@ class DialogXYZ(QDialog):
         self.buttonBox.rejected.connect(self.reject)
 
         b.addWidget(self.buttonBox)
-        tab = QGroupBox("Safe")
+        tab = QGroupBox(self.tr("Speichern"))
         tab.setLayout(b)
         tab.setMaximumWidth(400)
         return tab
 
     def part(self):
-        tab = QGroupBox("Part")
+        tab = QGroupBox(self.tr("Teil"))
         v = QVBoxLayout()
         b = QHBoxLayout()
         self.spinBoxPart = QSpinBox(minimum=0, maximum=len(self.data)-1)
         self.spinBoxPart.valueChanged.connect(self.on_spinBox_part)
         self.labelLaengeStartBisStop = QLabel('0.0')
-        b.addWidget(QLabel('Part'))
+        b.addWidget(QLabel(self.tr('Teil')))
         b.addWidget(self.spinBoxPart)
         v.addLayout(b)
         self.spinBoxStart = QSpinBox()
@@ -143,14 +143,14 @@ class DialogXYZ(QDialog):
         self.spinBoxEnd = QSpinBox()
         self.spinBoxEnd.valueChanged.connect(self.on_spinbox_clickedIdEnd)
         layout = QHBoxLayout()
-        layout.addWidget(QLabel('Start'))
+        layout.addWidget(QLabel(self.tr('Start')))
         layout.addWidget(self.spinBoxStart)
-        layout.addWidget(QLabel('Stop'))
+        layout.addWidget(QLabel(self.tr('Stop')))
         layout.addWidget(self.spinBoxEnd)
 
         v.addLayout(layout)
         layout4 = QHBoxLayout()
-        layout4.addWidget(QLabel('Länge'))
+        layout4.addWidget(QLabel(self.tr('Länge')))
         layout4.addWidget(self.labelLaengeStartBisStop)
         v.addLayout(layout4)
         tab.setLayout(v)
@@ -172,12 +172,12 @@ class DialogXYZ(QDialog):
         dat = self.data[self.spinBoxPart.value()]
         self.spinBoxKonstant = QDoubleSpinBox(
             minimum=-100, maximum=10000, value=(np.mean(dat.z)+np.mean(dat.m))/2)
-        self.pushButtonKonstZ = QPushButton('Konstant Z')
+        self.pushButtonKonstZ = QPushButton(self.tr('Z konstant'))
         self.pushButtonKonstZ.clicked.connect(self.on_ButtonKonstZ)
-        self.pushButtonKonstM = QPushButton('Konstant M')
+        self.pushButtonKonstM = QPushButton(self.tr('M konstant'))
         self.pushButtonKonstM.clicked.connect(self.on_ButtonKonstM)
         layoutH = QHBoxLayout()
-        layoutH.addWidget(QLabel('Val'))
+        layoutH.addWidget(QLabel(self.tr('Höhe')))
         layoutH.addWidget(self.spinBoxKonstant)
         layout = QHBoxLayout()
         layout.addWidget(self.pushButtonKonstZ)
@@ -185,7 +185,7 @@ class DialogXYZ(QDialog):
         layoutV = QVBoxLayout()
         layoutV.addLayout(layoutH)
         layoutV.addLayout(layout)
-        tab = QGroupBox("Konstant")
+        tab = QGroupBox(self.tr("konstant"))
         tab.setLayout(layoutV)
         tab.setMaximumWidth(400)
         return tab
@@ -209,20 +209,22 @@ class DialogXYZ(QDialog):
         self.setPlotData()
 
     def linear(self):
+        d = self.data[self.spinBoxPart.value()]
+
         self.spinBoxZvalS = QDoubleSpinBox(
-            minimum=-100, maximum=10000, value=1500)
+            minimum=-100, maximum=10000, value=self.geomMupe.getValZ(d.a, d.b, d.c, 0))
         self.spinBoxZvalE = QDoubleSpinBox(
             minimum=-100, maximum=10000, value=1500)
         layout2 = QHBoxLayout()
-        layout2.addWidget(QLabel('Val Start'))
+        layout2.addWidget(QLabel(self.tr('Höhe Start')))
         layout2.addWidget(self.spinBoxZvalS)
-        layout2.addWidget(QLabel('Val Stop'))
+        layout2.addWidget(QLabel(self.tr('Höhe End')))
         layout2.addWidget(self.spinBoxZvalE)
 
         layout3 = QHBoxLayout()
-        self.qPushButton = QPushButton('Linear Z')
+        self.qPushButton = QPushButton(self.tr('Z linear'))
         self.qPushButton.clicked.connect(self.on_ButtonLiearZ)
-        self.qPushButtonM = QPushButton('Linear M')
+        self.qPushButtonM = QPushButton(self.tr('M linear'))
         self.qPushButtonM.clicked.connect(self.on_ButtonLiearM)
         layout3.addWidget(self.qPushButton)
         layout3.addWidget(self.qPushButtonM)
@@ -230,7 +232,7 @@ class DialogXYZ(QDialog):
         layout1 = QVBoxLayout()
         layout1.addLayout(layout2)
         layout1.addLayout(layout3)
-        tab = QGroupBox("Linear")
+        tab = QGroupBox("linear")
         tab.setLayout(layout1)
         tab.setMaximumWidth(400)
         return tab
@@ -308,7 +310,7 @@ class DialogXYZ(QDialog):
         # Opens a native file dialog to select an existing file
         self.file_path, _ = QFileDialog.getOpenFileName(
             self,
-            self.tr("Select DEM File"),
+            self.tr("Wähle Höhenmodell"),
             "",  # Starting directory (empty = default/last used)
             "Images (*.tif *.tiff *.hgt *.HGT *.asc *.ASC *.img *.IMG *.dem *.DEM .xyz .XMZ ) ",
         )
@@ -393,9 +395,9 @@ class DialogXYZ(QDialog):
 
         self.setPlotData()
         # Beschriftungen setzen
-        self.canvas.axes.set_xlabel("X-Achse")
-        self.canvas.axes.set_ylabel("Y-Achse")
-        self.canvas.axes.set_zlabel("Z-Achse")
+        self.canvas.axes.set_xlabel(self.tr("X-Achse"))
+        self.canvas.axes.set_ylabel(self.tr("Y-Achse"))
+        self.canvas.axes.set_zlabel(self.tr("Z-Achse"))
         return tab
 
     def setPlotData(self):
@@ -411,9 +413,9 @@ class DialogXYZ(QDialog):
                     marker=11, label='Point m '+str(self.data[xr].pos))
             else:
                 self.canvas.axes.plot(
-                    self.data[xr].x, self.data[xr].y, self.data[xr].z, label='Line z '+str(self.data[xr].pos))
+                    self.data[xr].x, self.data[xr].y, self.data[xr].z, label=self.tr('Z Linie')+str(self.data[xr].pos))
                 self.canvas.axes.plot(
-                    self.data[xr].x, self.data[xr].y, self.data[xr].m, label='Line m '+str(self.data[xr].pos))
+                    self.data[xr].x, self.data[xr].y, self.data[xr].m, label=self.tr('M Linie')+str(self.data[xr].pos))
 
         self.rbstart.reset(Qgis.GeometryType.Point)
         self.rbend.reset(Qgis.GeometryType.Point)
@@ -476,9 +478,9 @@ class DialogXYZ(QDialog):
             self.canvas.axes.plot_wireframe(self.X, self.Y, self.Z,  color='grey',
                                             linewidth=0.25, antialiased=False, alpha=0.3)
 
-        self.canvas.axes.set_xlabel('X-Achse')
-        self.canvas.axes.set_ylabel('Y-Achse')
-        self.canvas.axes.set_zlabel('Z-Achse')
+        self.canvas.axes.set_xlabel(self.tr("X-Achse"))
+        self.canvas.axes.set_ylabel(self.tr("Y-Achse"))
+        self.canvas.axes.set_zlabel(self.tr("Z-Achse"))
         self.canvas.axes.legend()
         self.canvas.draw()
 
