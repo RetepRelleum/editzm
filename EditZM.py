@@ -196,13 +196,13 @@ class EditZM:
                     root.insertChildNode(-1, QgsLayerTreeLayer(rlayer))
                     layerRaster.append(rlayer)
                 self.geomMupe = GeomMupe(geom.asWkt(), layerRaster)
+
                 if self.first_start:
                     self.dlg = DialogXYZ(self.geomMupe)
                     self.first_start = False
                 else:
                     self.dlg.geomMupe = self.geomMupe
                     self.dlg.addData()
-
                 self.dlg.show()
                 result = self.dlg.exec()
                 if result == 1:
