@@ -70,6 +70,9 @@ class GeomMupe():
         else:
             return 0
 
+    def insertVal(self, a: int, b: int, c: int, d: int, x: float, y: float, z: float, m: float):
+        self.array[a][b][c].insert(d, [x, y, z, m])
+
     def getValX(self, a: int, b: int, c: int, d: int):
         if d < len(self.array[a][b][c]):
             return self.array[a][b][c][d][0]

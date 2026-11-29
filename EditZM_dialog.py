@@ -107,7 +107,7 @@ class DialogXYZ(QDialog):
         self.vb.addWidget(self.konstant())
         self.vb.addWidget(self.linear())
         self.vb.addWidget(self.dem())
-     #   self.vb.addWidget(self.einfuegen())
+        self.vb.addWidget(self.einfuegen())
         self.vb.addWidget(self.safe())
         self.layout = QGridLayout()
         self.layout.addWidget(self.d3(), 0, 0)
@@ -428,12 +428,13 @@ class DialogXYZ(QDialog):
                 z.append(self.data[self.spinBoxPart.value()].z[i])
                 m.append(self.data[self.spinBoxPart.value()].m[i])
 
-            self.canvas.axes.scatter3D(x, y, z if self.rbz.isChecked() else m, color='g')
+            self.canvas.axes.scatter3D(
+                x, y, z if self.rbz.isChecked() else m, color='g')
             # Punkt hinzufügen (in Kartenkoordinaten)
             punkt = QgsPointXY(self.data[self.spinBoxPart.value()].x[self.spinBoxEnd.value(
             )], self.data[self.spinBoxPart.value()].y[self.spinBoxEnd.value()])
             self.rbend.addPoint(punkt)
-        
+
         if self.check_dem.isChecked():
             self.canvas.axes.plot_wireframe(self.X, self.Y, self.Z,  color='grey',
                                             linewidth=0.25, antialiased=False, alpha=0.3)
@@ -460,7 +461,6 @@ class DialogXYZ(QDialog):
         self.data = self.geomMupe.getQseries()
         self.on_spinBox_part(0)
         self.check_dem.setChecked(False)
-
         self.isZorM()
 
     def on_spinbox_clickedIdStart(self, value):
@@ -513,19 +513,54 @@ class DialogXYZ(QDialog):
         return round(lenr, 3)
 
     def einfuegen(self):
-        self.pushButtonEinfZ = QPushButton(self.tr('Einf Z'))
-        self.pushButtonEinfM = QPushButton(self.tr('Einf Z'))
-        self.spinBoxDl = QSpinBox()
+        self.pushButtonEinf = QPushButton(self.tr('Einfügen'))
+        self.pushButtonEinf.setFixedWidth(int(self.breite/5))
+        self.pushButtonEinf.clicked.connect(self.on_button_einf_clicked)
+        self.spinBoxDl = QSpinBox(minimum=1, maximum=10000)
+
         layoutH = QHBoxLayout()
-        layoutH.addWidget(QLabel(self.tr('max M')))
+        layoutH.addWidget(QLabel(self.tr('Abstand')))
         layoutH.addWidget(self.spinBoxDl)
-        layout = QHBoxLayout()
-        layout.addWidget(self.pushButtonEinfZ)
-        layout.addWidget(self.pushButtonEinfM)
+
+        layoutH.addWidget(self.pushButtonEinf)
         layoutV = QVBoxLayout()
         layoutV.addLayout(layoutH)
-        layoutV.addLayout(layout)
-        tab = QGroupBox(self.tr("Insert"))
+        tab = QGroupBox()
         tab.setLayout(layoutV)
         tab.setMaximumWidth(self.breite)
         return tab
+
+    def on_button_einf_clicked(self):
+        d = self.data[self.spinBoxPart.value()]
+        dx = self.spinBoxDl.value()
+        s = self.spinBoxStart.value()
+        e = self.spinBoxEnd.value()
+        sbs = s
+        xe = self.geomMupe.getValX(d.a, d.b, d.c, e)
+        ye = self.geomMupe.getValY(d.a, d.b, d.c, e)
+        ze = self.geomMupe.getValZ(d.a, d.b, d.c, e)
+        me = self.geomMupe.getValM(d.a, d.b, d.c, e)
+        while True:
+            x1 = self.geomMupe.getValX(d.a, d.b, d.c, sbs)
+            y1 = self.geomMupe.getValY(d.a, d.b, d.c, sbs)
+            z1 = self.geomMupe.getValZ(d.a, d.b, d.c, sbs)
+            m1 = self.geomMupe.getValM(d.a, d.b, d.c, sbs)
+            if xe == x1 and ye == y1 and ze == z1 and me == m1 and sbs != s or s == e:
+                break
+            x2 = self.geomMupe.getValX(d.a, d.b, d.c, sbs+1)
+            y2 = self.geomMupe.getValY(d.a, d.b, d.c, sbs+1)
+            z2 = self.geomMupe.getValZ(d.a, d.b, d.c, sbs+1)
+            m2 = self.geomMupe.getValM(d.a, d.b, d.c, sbs+1)
+
+            n = int(((x1-x2)**2+(y1-y2)**2+(z1-z2)**2)**0.5/dx)
+            for i in range(1, n):
+                xn = x1-(x1-x2)/n*i
+                yn = y1-(y1-y2)/n*i
+                zn = z1-(z1-z2)/n*i
+                mn = m1-(m1-m2)/n*i
+                self.geomMupe.insertVal(
+                    d.a, d.b, d.c, sbs+i, xn, yn, zn, mn)
+            sbs = sbs+1
+        self.data = self.geomMupe.getQseries()
+        self.on_spinBox_part(self.spinBoxPart.value())
+        self.setPlotData()

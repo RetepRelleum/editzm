@@ -87,22 +87,6 @@
         <translation type="vanished">DEM M+</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="516"/>
-        <location filename="../EditZM_dialog.py" line="517"/>
-        <source>Einf Z</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../EditZM_dialog.py" line="520"/>
-        <source>max M</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../EditZM_dialog.py" line="528"/>
-        <source>Insert</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Dem Z +</source>
         <translation type="vanished">DEM Z +</translation>
     </message>
@@ -127,19 +111,19 @@
     </message>
     <message>
         <location filename="../EditZM_dialog.py" line="389"/>
-        <location filename="../EditZM_dialog.py" line="441"/>
+        <location filename="../EditZM_dialog.py" line="442"/>
         <source>X-Achse</source>
         <translation>Asse X</translation>
     </message>
     <message>
         <location filename="../EditZM_dialog.py" line="390"/>
-        <location filename="../EditZM_dialog.py" line="442"/>
+        <location filename="../EditZM_dialog.py" line="443"/>
         <source>Y-Achse</source>
         <translation>Asse Y</translation>
     </message>
     <message>
         <location filename="../EditZM_dialog.py" line="391"/>
-        <location filename="../EditZM_dialog.py" line="443"/>
+        <location filename="../EditZM_dialog.py" line="444"/>
         <source>Z-Achse</source>
         <translation>Asse Z</translation>
     </message>
@@ -152,6 +136,16 @@
         <location filename="../EditZM_dialog.py" line="414"/>
         <source>M Linie</source>
         <translation>Linea M</translation>
+    </message>
+    <message>
+        <location filename="../EditZM_dialog.py" line="516"/>
+        <source>Einfügen</source>
+        <translation>inserire</translation>
+    </message>
+    <message>
+        <location filename="../EditZM_dialog.py" line="522"/>
+        <source>Abstand</source>
+        <translation>Distanza</translation>
     </message>
     <message>
         <location filename="../EditZM_dialog.py" line="165"/>
