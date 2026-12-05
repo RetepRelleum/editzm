@@ -679,22 +679,15 @@ class DialogXYZ(QDialog):
         return tab
 
     def on_button_del_clicked(self):
-        reply = QMessageBox.question(
-            self,  # Parent widget (or None if outside a window class)
-            "Confirm Action",  # Window title
-            self.tr("Sicher Punkte Löschen?"),  # Message text
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            QMessageBox.StandardButton.No,  # Optional: sets 'No' as the default focused button
-        )
-        if reply == QMessageBox.StandardButton.Yes:
-            d = self.data[self.spinBoxPart.value()]
-            s = self.spinBoxStart.value()
-            e = self.spinBoxEnd.value()
-            if s == 0 and e == d.d:
-                return
-            for x in range(s, e):
-                self.geomMupe.delVal(d.a, d.b, d.c, s)
-            self.data = self.geomMupe.getQseries()
-            self.on_spinBox_part(self.spinBoxPart.value())
-            self.setPlotData()
+
+        d = self.data[self.spinBoxPart.value()]
+        s = self.spinBoxStart.value()
+        e = self.spinBoxEnd.value()
+        if s == 0 and e == d.d:
+            return
+        for x in range(s, e):
+            self.geomMupe.delVal(d.a, d.b, d.c, s)
+        self.data = self.geomMupe.getQseries()
+        self.on_spinBox_part(self.spinBoxPart.value())
+        self.setPlotData()
   

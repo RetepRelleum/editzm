@@ -112,27 +112,27 @@
     <message>
         <location filename="../EditZM_dialog.py" line="582"/>
         <source>Durchhang</source>
-        <translation type="unfinished"></translation>
+        <translation>Sag</translation>
     </message>
     <message>
         <location filename="../EditZM_dialog.py" line="596"/>
         <source>Start +-</source>
-        <translation type="unfinished"></translation>
+        <translation>start +-</translation>
     </message>
     <message>
         <location filename="../EditZM_dialog.py" line="598"/>
         <source>End +-</source>
-        <translation type="unfinished"></translation>
+        <translation>End +-</translation>
     </message>
     <message>
         <location filename="../EditZM_dialog.py" line="603"/>
         <source>...</source>
-        <translation type="unfinished"></translation>
+        <translation>...</translation>
     </message>
     <message>
         <location filename="../EditZM_dialog.py" line="669"/>
         <source>Löschen</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete</translation>
     </message>
     <message>
         <location filename="../EditZM_dialog.py" line="685"/>
