@@ -135,11 +135,6 @@
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="685"/>
-        <source>Sicher Punkte Löschen?</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../EditZM_dialog.py" line="171"/>
         <location filename="../EditZM_dialog.py" line="252"/>
         <source>End</source>
