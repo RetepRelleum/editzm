@@ -24,8 +24,7 @@
 
 from .GeomMupe import GeomMupe
 import numpy as np
-
-
+import math
 from PyQt6.QtWidgets import (
     QLineEdit,
     QFileDialog,
@@ -43,14 +42,16 @@ from PyQt6.QtWidgets import (
     QPushButton,
     QButtonGroup,
     QRadioButton,
+    QMessageBox,
 )
 from PyQt6.QtCore import Qt
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 from qgis.utils import iface
-from qgis.core import QgsSettings, Qgis, QgsPointXY
+from qgis.core import QgsSettings, Qgis, QgsPointXY, QgsPoint
 from qgis.PyQt.QtGui import QColor
 from qgis.gui import QgsRubberBand
+from .Kettenlinie import Kettenlinie
 
 
 class FilePickerWidget(QWidget):
@@ -108,6 +109,8 @@ class DialogXYZ(QDialog):
         self.vb.addWidget(self.linear())
         self.vb.addWidget(self.dem())
         self.vb.addWidget(self.einfuegen())
+        self.vb.addWidget(self.delete())
+        self.vb.addWidget(self.kettenlinie())
         self.vb.addWidget(self.safe())
         self.layout = QGridLayout()
         self.layout.addWidget(self.d3(), 0, 0)
@@ -139,6 +142,7 @@ class DialogXYZ(QDialog):
         b = QHBoxLayout()
         self.spinBoxPart = QSpinBox(minimum=0, maximum=len(self.data)-1)
         self.spinBoxPart.valueChanged.connect(self.on_spinBox_part)
+        self.spinBoxPart.setFixedWidth(int(self.breite/5))
         self.labelLaengeStartBisStop = QLabel('0.0')
         b.addWidget(QLabel(self.tr('Teil')))
         b.addWidget(self.spinBoxPart)
@@ -157,16 +161,16 @@ class DialogXYZ(QDialog):
         v.addLayout(b)
         self.spinBoxStart = QSpinBox()
         self.spinBoxStart.valueChanged.connect(self.on_spinbox_clickedIdStart)
+        self.spinBoxStart.setFixedWidth(int(self.breite/5))
         self.spinBoxEnd = QSpinBox()
         self.spinBoxEnd.valueChanged.connect(self.on_spinbox_clickedIdEnd)
+        self.spinBoxEnd.setFixedWidth(int(self.breite/5))
         layout = QHBoxLayout()
         layout.addWidget(QLabel(self.tr('Start')))
         layout.addWidget(self.spinBoxStart)
         layout.addWidget(QLabel(self.tr('End')))
         layout.addWidget(self.spinBoxEnd)
-
         v.addLayout(layout)
-
         tab.setLayout(v)
         tab.setMaximumWidth(self.breite)
         return tab
@@ -204,9 +208,10 @@ class DialogXYZ(QDialog):
         dat = self.data[self.spinBoxPart.value()]
         self.spinBoxKonstant = QDoubleSpinBox(
             minimum=-100, maximum=10000, value=(np.mean(dat.z) if self.rbz.isChecked() else np.mean(dat.m)))
+        self.spinBoxKonstant.setFixedWidth(int(self.breite/5))
         self.pushButtonKonstZ = QPushButton(self.tr('konstant'))
         self.pushButtonKonstZ.clicked.connect(self.on_ButtonKonst)
-        self.pushButtonKonstZ.setFixedWidth(int(self.breite/5))
+        self.pushButtonKonstZ.setFixedWidth(int(self.breite/4))
         layoutH = QHBoxLayout()
         layoutH.addWidget(QLabel(self.tr('Höhe')))
         layoutH.addWidget(self.spinBoxKonstant)
@@ -237,8 +242,10 @@ class DialogXYZ(QDialog):
         self.spinBoxValS = QDoubleSpinBox(
             minimum=-100, maximum=10000, value=self.geomMupe.getValZ(d.a, d.b, d.c, 0)
             if self.rbz.isChecked() else self.geomMupe.getValM(d.a, d.b, d.c, 0))
+        self.spinBoxValS.setFixedWidth(int(self.breite/5))
         self.sspinBoxValE = QDoubleSpinBox(
             minimum=-100, maximum=10000, value=1500)
+        self.sspinBoxValE.setFixedWidth(int(self.breite/5))
         layout2 = QHBoxLayout()
         layout2.addWidget(QLabel(self.tr('Start')))
         layout2.addWidget(self.spinBoxValS)
@@ -246,7 +253,7 @@ class DialogXYZ(QDialog):
         layout2.addWidget(self.sspinBoxValE)
         self.qPushButton = QPushButton(self.tr('linear'))
         self.qPushButton.clicked.connect(self.on_ButtonLiear)
-        self.qPushButton.setFixedWidth(int(self.breite/5))
+        self.qPushButton.setFixedWidth(int(self.breite/4))
         layout2.addWidget(self.qPushButton)
         layout1 = QVBoxLayout()
         layout1.addLayout(layout2)
@@ -265,12 +272,7 @@ class DialogXYZ(QDialog):
         dh = (h2-h1)/laenge
 
         lenr = 0
-        if self.rbz.isChecked():
-            self.geomMupe.setValZ(d.a, d.b, d.c, p1, h1)
-            self.geomMupe.setValZ(d.a, d.b, d.c, p2, h2)
-        else:
-            self.geomMupe.setValM(d.a, d.b, d.c, p1, h1)
-            self.geomMupe.setValM(d.a, d.b, d.c, p2, h2)
+
         xo = range(p1, p2)
         for n in xo:
             x1 = self.geomMupe.getValX(d.a, d.b, d.c, n)
@@ -282,16 +284,24 @@ class DialogXYZ(QDialog):
                 self.geomMupe.setValZ(d.a, d.b, d.c, n, h1+dh*lenr)
             else:
                 self.geomMupe.setValM(d.a, d.b, d.c, n, h1+dh*lenr)
+                
+        if self.rbz.isChecked():
+            self.geomMupe.setValZ(d.a, d.b, d.c, p1, h1)
+            self.geomMupe.setValZ(d.a, d.b, d.c, p2, h2)
+        else:
+            self.geomMupe.setValM(d.a, d.b, d.c, p1, h1)
+            self.geomMupe.setValM(d.a, d.b, d.c, p2, h2)
         self.data = self.geomMupe.getQseries()
         self.setPlotData()
 
     def dem(self):
         self.qPushButtonDem = QPushButton(self.tr('DEM'))
         self.qPushButtonDem.clicked.connect(self.on_button_dem_clicked)
-        self.qPushButtonDem.setFixedWidth(int(self.breite/5))
+        self.qPushButtonDem.setFixedWidth(int(self.breite/4))
         self.spinBoxDem = QDoubleSpinBox(minimum=-1000, maximum=1000, value=0)
         self.check_dem = QCheckBox("DEM")
         self.check_dem.setChecked(False)
+        self.spinBoxDem.setFixedWidth(int(self.breite/5))
         self.check_dem.checkStateChanged.connect(self.on_state_changed)
         layout2 = QHBoxLayout()
         layout3 = QHBoxLayout()
@@ -456,6 +466,8 @@ class DialogXYZ(QDialog):
                 d.a, d.b, d.c, self.spinBoxStart.value()))
             self.sspinBoxValE.setValue(self.geomMupe.getValM(
                 d.a, d.b, d.c, self.spinBoxEnd.value()))
+        self.spinBox_kl_laenge.setMinimum(self.getDx_kettenlinie()+1)
+        self.spinBox_kl_laenge.setValue(self.getDx_kettenlinie()+1)
 
     def addData(self):
         self.data = self.geomMupe.getQseries()
@@ -514,14 +526,15 @@ class DialogXYZ(QDialog):
 
     def einfuegen(self):
         self.pushButtonEinf = QPushButton(self.tr('Einfügen'))
-        self.pushButtonEinf.setFixedWidth(int(self.breite/5))
+        self.pushButtonEinf.setFixedWidth(int(self.breite/4))
         self.pushButtonEinf.clicked.connect(self.on_button_einf_clicked)
-        self.spinBoxDl = QSpinBox(minimum=1, maximum=10000)
-
+        self.spinBoxDl = QSpinBox(minimum=1, maximum=10000, value=100)
+        self.spinBoxDl.setFixedWidth(int(self.breite/5))
+        
         layoutH = QHBoxLayout()
         layoutH.addWidget(QLabel(self.tr('Abstand')))
         layoutH.addWidget(self.spinBoxDl)
-
+       
         layoutH.addWidget(self.pushButtonEinf)
         layoutV = QVBoxLayout()
         layoutV.addLayout(layoutH)
@@ -564,3 +577,124 @@ class DialogXYZ(QDialog):
         self.data = self.geomMupe.getQseries()
         self.on_spinBox_part(self.spinBoxPart.value())
         self.setPlotData()
+
+    def kettenlinie(self):
+        self.pushButtonEinf = QPushButton(self.tr('Durchhang'))
+        self.pushButtonEinf.setFixedWidth(int(self.breite/4))
+        self.pushButtonEinf.clicked.connect(self.on_button_ketten_clicked)
+        self.spinBox_kl_dz_s = QSpinBox(minimum=1, maximum=10000, value=5)
+        self.spinBox_kl_dz_s.setFixedWidth(int(self.breite/5))
+        self.spinBox_kl_dz_e = QSpinBox(minimum=1, maximum=10000, value=5)
+        self.spinBox_kl_dz_e.setFixedWidth(int(self.breite/5))
+        self.spinBoxSements = QSpinBox(minimum=1, maximum=10000, value=10)
+        self.spinBoxSements.setFixedWidth(int(self.breite/5))
+        dx = self.getDx_kettenlinie()
+        self.spinBox_kl_laenge = QDoubleSpinBox(
+            minimum=dx+1, maximum=100000, value=dx+1)
+        self.spinBox_kl_laenge.setFixedWidth(int(self.breite/5))
+        layoutH = QHBoxLayout()
+        layoutH.addWidget(QLabel(self.tr('Start +-')))
+        layoutH.addWidget(self.spinBox_kl_dz_s)
+        layoutH.addWidget(QLabel(self.tr('End +-')))
+        layoutH.addWidget(self.spinBox_kl_dz_e)
+        layoutH2 = QHBoxLayout()
+        layoutH2.addWidget(QLabel(self.tr('Länge')))
+        layoutH2.addWidget(self.spinBox_kl_laenge)
+        layoutH2.addWidget(QLabel(self.tr('...')))
+        layoutH2.addWidget(self.spinBoxSements)
+        layoutH2.addWidget(self.pushButtonEinf)
+
+        layoutV = QVBoxLayout()
+        layoutV.addLayout(layoutH)
+        layoutV.addLayout(layoutH2)
+        tab = QGroupBox()
+        tab.setLayout(layoutV)
+        tab.setMaximumWidth(self.breite)
+        return tab
+
+    def getDx_kettenlinie(self):
+        d = self.data[self.spinBoxPart.value()]
+        p1 = QgsPoint(self.geomMupe.getValX(d.a, d.b, d.c, self.spinBoxStart.value()),
+                      self.geomMupe.getValY(
+            d.a, d.b, d.c, self.spinBoxStart.value()),
+            self.geomMupe.getValZ(d.a, d.b, d.c, self.spinBoxStart.value()))
+        p2 = QgsPoint(
+            self.geomMupe.getValX(
+                d.a, d.b, d.c, self.spinBoxEnd.value()),
+            self.geomMupe.getValY(
+                d.a, d.b, d.c, self.spinBoxEnd.value()),
+            self.geomMupe.getValZ(
+                d.a, d.b, d.c, self.spinBoxEnd.value())
+        )
+        d = p1.distance3D(p2)
+        h = p2.z() - p1.z()
+
+        dx = math.hypot(d, h)
+
+        return dx
+
+    def on_button_ketten_clicked(self):
+        crs = iface.activeLayer().crs()
+        d = self.data[self.spinBoxPart.value()]
+        p1 = QgsPoint(self.geomMupe.getValX(d.a, d.b, d.c, self.spinBoxStart.value()),
+                      self.geomMupe.getValY(
+            d.a, d.b, d.c, self.spinBoxStart.value()),
+            self.geomMupe.getValZ(d.a, d.b, d.c, self.spinBoxStart.value())+self.spinBox_kl_dz_s.value())
+        p2 = QgsPoint(self.geomMupe.getValX(d.a, d.b, d.c, self.spinBoxEnd.value()),
+                      self.geomMupe.getValY(
+            d.a, d.b, d.c, self.spinBoxEnd.value()),
+            self.geomMupe.getValZ(
+                d.a, d.b, d.c, self.spinBoxEnd.value())+self.spinBox_kl_dz_e.value())
+        
+        kl = Kettenlinie(
+            p1, p2,  self.spinBox_kl_laenge.value(), crs, self.spinBoxSements.value())
+
+        s = self.spinBoxStart.value()+1
+        e = self.spinBoxEnd.value()
+
+        for x in range(s, e):
+            self.geomMupe.delVal(d.a, d.b, d.c, s)
+        
+        p = kl.getPoints()
+        i = 0
+        for x in p:
+            self.geomMupe.insertVal(
+                d.a, d.b, d.c, s+i, x.x(), x.y(), x.z(), x.z())
+            i = i+1
+        self.data = self.geomMupe.getQseries()
+        self.on_spinBox_part(self.spinBoxPart.value())
+        self.setPlotData()
+
+    def delete(self):
+        self.pushButtonDel = QPushButton(self.tr('Löschen'))
+        self.pushButtonDel.setFixedWidth(int(self.breite/4))
+        self.pushButtonDel.clicked.connect(self.on_button_del_clicked)
+        layoutV = QVBoxLayout()
+        layoutH = QHBoxLayout()
+        layoutH.addWidget(self.pushButtonDel)
+        layoutV.addLayout(layoutH)
+        tab = QGroupBox()
+        tab.setLayout(layoutV)
+        tab.setMaximumWidth(self.breite)
+        return tab
+
+    def on_button_del_clicked(self):
+        reply = QMessageBox.question(
+            self,  # Parent widget (or None if outside a window class)
+            "Confirm Action",  # Window title
+            self.tr("Sicher Punkte Löschen?"),  # Message text
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,  # Optional: sets 'No' as the default focused button
+        )
+        if reply == QMessageBox.StandardButton.Yes:
+            d = self.data[self.spinBoxPart.value()]
+            s = self.spinBoxStart.value()
+            e = self.spinBoxEnd.value()
+            if s == 0 and e == d.d:
+                return
+            for x in range(s, e):
+                self.geomMupe.delVal(d.a, d.b, d.c, s)
+            self.data = self.geomMupe.getQseries()
+            self.on_spinBox_part(self.spinBoxPart.value())
+            self.setPlotData()
+  

@@ -8,11 +8,11 @@ name=EditZM
 name[de]=Edit ZM
 qgisMinimumVersion=4.0
 qgisMaximumVersion=4.99
-description=Edit ZM is an editor that can be used to define the Z and M values of points, lines and polygons. It is possible to set this constant, linear and in accordance with a digital evolutionary model. The plugin is also compatible with multiple objects. Furthermore, it is possible to enter points at a specific interval.
-description[de]=Edit ZM ist ein Editor, mit dem sich Z- und M-Werte für Punkte, Linien und Polygone festlegen lassen. Die Werte können dabei konstant, linear oder basierend auf einem digitalen Geländemodell definiert werden. Das Plugin unterstützt zudem die Bearbeitung von Multiobjekte. Darüber hinaus ist die Eingabe von Punkten in einem spezifischen Abstand möglich. 
-description[it]=Edit ZM è un editor che consente di definire i valori Z e M per punti, linee e poligoni. Tali valori possono essere impostati come costanti, in modo lineare oppure basandosi su un modello digitale del terreno. Il plugin supporta inoltre la modifica di oggetti multipli. Inoltre, è possibile inserire punti a una distanza specifica.
-description[fr]=Edit ZM est un éditeur permettant de définir des valeurs Z et M pour des points, des lignes et des polygones. Ces valeurs peuvent être définies de manière constante, linéaire ou en se basant sur un modèle numérique de terrain. Le plugin prend également en charge la modification d'objets multiples. Par ailleurs, il est possible de saisir des points à une distance spécifique.
-version=0.35
+description=Edit ZM is an editor that allows you to set Z and M values for points, lines and polygons. The values can be defined as constant, linear, following a catenary curve or based on a digital terrain model. The plug-in supports the editing of multiple objects. It also supports the extension and deletion of points. 
+description[de]=Edit ZM ist ein Editor, mit dem sich Z- und M-Werte für Punkte, Linien und Polygone festlegen lassen. Die Werte können dabei konstant, linear, geäss einer Seilkurve oder basierend auf einem digitalen Geländemodell definiert werden. Das Plugin unterstützt die Bearbeitung von Multiobjekte. Die Erweiterung und das Löschen von Punkten wird ebenflass unterstützt. 
+description[it]=Edit ZM è un editor che consente di impostare i valori Z e M per punti, linee e poligoni. I valori possono essere definiti come costanti, lineari, secondo una curva a fune o basati su un modello digitale del terreno. Il plugin supporta la modifica di più oggetti contemporaneamente. Sono supportate anche l'estensione e l'eliminazione dei punti.
+description[fr]=Edit ZM est un éditeur permettant de définir des valeurs Z et M pour des points, des lignes et des polygones. Ces valeurs peuvent être constantes, linéaires, suivre une courbe de corde ou être basées sur un modèle numérique de terrain. Le plugin prend en charge l'édition de plusieurs objets à la fois. L'ajout et la suppression de points sont également pris en charge. 
+version=0.36
 author=retep relleum
 email=retep.relleum@bluewin.ch
 
@@ -27,10 +27,10 @@ license=GNU GPL v2
 
 hasProcessingProvider=no
 # Uncomment the following line and add your changelog:
-changelog=email was wrong 
+changelog=Cable curve, chain line 
 
 # Tags are comma separated with spaces allowed
-tags=pointz,pointzm,multipointz,multipointzm,mulitlinez,multilinezm,linez,linezm,multipolygonz,multipoligonzm,polygonz,polygonzm,editor, 
+tags=pointz,pointzm,multipointz,multipointzm,mulitlinez,multilinezm,linez,linezm,multipolygonz,multipoligonzm,polygonz,polygonzm,editor,Cable curve,chain line 
 
 homepage=https://github.com/RetepRelleum/editzm
 category=Vector
