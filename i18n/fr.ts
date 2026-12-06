@@ -183,14 +183,20 @@
 <context>
     <name>EditZM</name>
     <message>
-        <location filename="../EditZM.py" line="219"/>
-        <location filename="../EditZM.py" line="222"/>
+        <location filename="../EditZM.py" line="193"/>
+        <location filename="../EditZM.py" line="225"/>
+        <location filename="../EditZM.py" line="228"/>
         <source>Hinweis EditZM</source>
         <translation>Remarque EditZM</translation>
     </message>
     <message>
-        <location filename="../EditZM.py" line="219"/>
-        <location filename="../EditZM.py" line="222"/>
+        <location filename="../EditZM.py" line="193"/>
+        <source>---------------keine Z oder M Werte---------------</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../EditZM.py" line="225"/>
+        <location filename="../EditZM.py" line="228"/>
         <source>----------------Nichts selektiert.----------------</source>
         <translation>----------------Rien de sélectionné.----------------</translation>
     </message>

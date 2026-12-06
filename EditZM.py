@@ -22,7 +22,7 @@
  ***************************************************************************/
 """
 from qgis.PyQt.QtCore import QLocale, QTranslator, QCoreApplication
-from qgis.core import Qgis, QgsSettings, QgsVectorLayer, QgsProject, QgsRasterLayer, QgsLayerTreeLayer
+from qgis.core import Qgis, QgsSettings, QgsVectorLayer, QgsProject, QgsRasterLayer, QgsLayerTreeLayer,QgsWkbTypes
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QAction
 from qgis.utils import iface
@@ -186,6 +186,13 @@ class EditZM:
             if selected_features != []:
                 feature = selected_features[0]
                 geom = feature.geometry()
+                if QgsWkbTypes.hasZ(layer.wkbType()) or QgsWkbTypes.hasM(layer.wkbType()):
+                    pass
+                else:
+                    QMessageBox.information(
+                        None, self.tr("Hinweis EditZM"), self.tr("---------------keine Z oder M Werte---------------"))
+                    return
+
                 layerRaster = QgsProject.instance().mapLayersByName("Raster")
                 if len(layerRaster) == 0:
                     file_path = QgsSettings().value("EditZM/TiffFile", None)
