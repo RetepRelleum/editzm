@@ -28,7 +28,6 @@ class GeomMupe():
                 for ci, d in enumerate(c):
                     d = d.split('D')
                     for di, e in enumerate(d):
-                        print(e)
                         e = list(map(float, e.split(' ')))
                         if self.type.find('ZM') >= 0:
                             pass
@@ -186,13 +185,3 @@ class GeomMupe():
     def getGeometry(self):
         return QgsGeometry.fromWkt(self.getGeom())
 
-    def test(self):
-        self.setZall(4)
-        print(self.array, 'Z4')
-        self.setMall(5)
-        print(self.array, 'M5')
-        self.setMueMZ()
-        print(self.array, 'zMüm')
-        self.setMueMM()
-        print(self.array, 'MMüm')
-        print(self.getGeom())

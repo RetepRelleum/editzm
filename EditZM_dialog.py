@@ -42,12 +42,11 @@ from PyQt6.QtWidgets import (
     QPushButton,
     QButtonGroup,
     QRadioButton,
-    QMessageBox,
 )
 from PyQt6.QtCore import Qt
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
-from qgis.utils import iface
+from qgis.utils import iface, showPluginHelp
 from qgis.core import QgsSettings, Qgis, QgsPointXY, QgsPoint
 from qgis.PyQt.QtGui import QColor
 from qgis.gui import QgsRubberBand
@@ -125,10 +124,12 @@ class DialogXYZ(QDialog):
     def safe(self):
         b = QVBoxLayout()
         QBtn = (QDialogButtonBox.StandardButton.Save |
-                QDialogButtonBox.StandardButton.Cancel)
+                QDialogButtonBox.StandardButton.Cancel |
+                QDialogButtonBox.StandardButton.Help)
         self.buttonBox = QDialogButtonBox(QBtn)
         self.buttonBox.accepted.connect(self.accept)
         self.buttonBox.rejected.connect(self.reject)
+        self.buttonBox.helpRequested.connect(self.helpx)
 
         b.addWidget(self.buttonBox)
         tab = QGroupBox()
@@ -136,6 +137,9 @@ class DialogXYZ(QDialog):
         tab.setMaximumWidth(self.breite)
         return tab
 
+    def helpx(self):
+        showPluginHelp()
+        
     def part(self):
         tab = QGroupBox()
         v = QVBoxLayout()

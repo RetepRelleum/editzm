@@ -4,7 +4,7 @@
 <context>
     <name>DialogXYZ</name>
     <message>
-        <location filename="../EditZM_dialog.py" line="104"/>
+        <location filename="../EditZM_dialog.py" line="103"/>
         <source>Edit Z M</source>
         <translation>Edit Z M</translation>
     </message>
@@ -13,13 +13,13 @@
         <translation type="vanished">save</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="147"/>
+        <location filename="../EditZM_dialog.py" line="151"/>
         <source>Teil</source>
         <translation>part</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="169"/>
-        <location filename="../EditZM_dialog.py" line="250"/>
+        <location filename="../EditZM_dialog.py" line="173"/>
+        <location filename="../EditZM_dialog.py" line="254"/>
         <source>Start</source>
         <translation>start</translation>
     </message>
@@ -28,7 +28,7 @@
         <translation type="vanished">stop</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="601"/>
+        <location filename="../EditZM_dialog.py" line="605"/>
         <source>Länge</source>
         <translation>length</translation>
     </message>
@@ -41,12 +41,12 @@
         <translation type="vanished">M constant</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="216"/>
+        <location filename="../EditZM_dialog.py" line="220"/>
         <source>Höhe</source>
         <translation>Height</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="212"/>
+        <location filename="../EditZM_dialog.py" line="216"/>
         <source>konstant</source>
         <translation>constant</translation>
     </message>
@@ -67,12 +67,12 @@
         <translation type="vanished">M straight</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="254"/>
+        <location filename="../EditZM_dialog.py" line="258"/>
         <source>linear</source>
         <translation>straight</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="312"/>
+        <location filename="../EditZM_dialog.py" line="316"/>
         <source>DEM +-</source>
         <translation>DEm +-</translation>
     </message>
@@ -85,63 +85,63 @@
         <translation type="vanished">DEM M+</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="298"/>
+        <location filename="../EditZM_dialog.py" line="302"/>
         <source>DEM</source>
         <translation>DEM</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="420"/>
+        <location filename="../EditZM_dialog.py" line="424"/>
         <source>Z Linie</source>
         <translation>Z line</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="424"/>
+        <location filename="../EditZM_dialog.py" line="428"/>
         <source>M Linie</source>
         <translation>M line</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="528"/>
+        <location filename="../EditZM_dialog.py" line="532"/>
         <source>Einfügen</source>
         <translation>insert</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="535"/>
+        <location filename="../EditZM_dialog.py" line="539"/>
         <source>Abstand</source>
         <translation>Distance</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="582"/>
+        <location filename="../EditZM_dialog.py" line="586"/>
         <source>Durchhang</source>
         <translation>Sag</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="596"/>
+        <location filename="../EditZM_dialog.py" line="600"/>
         <source>Start +-</source>
         <translation>start +-</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="598"/>
+        <location filename="../EditZM_dialog.py" line="602"/>
         <source>End +-</source>
         <translation>End +-</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="603"/>
+        <location filename="../EditZM_dialog.py" line="607"/>
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="669"/>
+        <location filename="../EditZM_dialog.py" line="673"/>
         <source>Löschen</source>
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="171"/>
-        <location filename="../EditZM_dialog.py" line="252"/>
+        <location filename="../EditZM_dialog.py" line="175"/>
+        <location filename="../EditZM_dialog.py" line="256"/>
         <source>End</source>
         <translation>End</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="328"/>
+        <location filename="../EditZM_dialog.py" line="332"/>
         <source>Wähle Höhenmodell</source>
         <translation>Choose the model of height.</translation>
     </message>
@@ -162,20 +162,20 @@
         <translation type="vanished">DEM M+</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="399"/>
-        <location filename="../EditZM_dialog.py" line="452"/>
+        <location filename="../EditZM_dialog.py" line="403"/>
+        <location filename="../EditZM_dialog.py" line="456"/>
         <source>X-Achse</source>
         <translation>X-Axis</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="400"/>
-        <location filename="../EditZM_dialog.py" line="453"/>
+        <location filename="../EditZM_dialog.py" line="404"/>
+        <location filename="../EditZM_dialog.py" line="457"/>
         <source>Y-Achse</source>
         <translation>Y-Axis</translation>
     </message>
     <message>
-        <location filename="../EditZM_dialog.py" line="401"/>
-        <location filename="../EditZM_dialog.py" line="454"/>
+        <location filename="../EditZM_dialog.py" line="405"/>
+        <location filename="../EditZM_dialog.py" line="458"/>
         <source>Z-Achse</source>
         <translation>Z-Axis</translation>
     </message>
@@ -184,19 +184,19 @@
     <name>EditZM</name>
     <message>
         <location filename="../EditZM.py" line="193"/>
-        <location filename="../EditZM.py" line="225"/>
-        <location filename="../EditZM.py" line="228"/>
+        <location filename="../EditZM.py" line="226"/>
+        <location filename="../EditZM.py" line="229"/>
         <source>Hinweis EditZM</source>
         <translation>Hinweis EditZM</translation>
     </message>
     <message>
         <location filename="../EditZM.py" line="193"/>
-        <source>---------------keine Z oder M Werte---------------</source>
+        <source>---------------Z ?  M ?---------------</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../EditZM.py" line="225"/>
-        <location filename="../EditZM.py" line="228"/>
+        <location filename="../EditZM.py" line="226"/>
+        <location filename="../EditZM.py" line="229"/>
         <source>----------------Nichts selektiert.----------------</source>
         <translation>Nothing selected.</translation>
     </message>
@@ -204,7 +204,7 @@
 <context>
     <name>FilePickerWidget</name>
     <message>
-        <location filename="../EditZM_dialog.py" line="63"/>
+        <location filename="../EditZM_dialog.py" line="62"/>
         <source>Dateipfad auswählen oder eingeben...</source>
         <translation>Select or enter the file path...</translation>
     </message>
