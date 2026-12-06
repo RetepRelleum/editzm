@@ -190,7 +190,7 @@ class EditZM:
                     pass
                 else:
                     QMessageBox.information(
-                        None, self.tr("Hinweis EditZM"), self.tr("---------------keine Z oder M Werte---------------"))
+                        None, self.tr("Hinweis EditZM"), self.tr("---------------Z ?  M ?---------------"))
                     return
 
                 layerRaster = QgsProject.instance().mapLayersByName("Raster")
